@@ -33,3 +33,17 @@ a,
     padding: 0 2rem;
   }
 }
+
+
+.bg {
+  background-color: green;
+}
+
+.bg2 {
+  background-color: red;
+}
+
+.text-white {
+  color: blue;
+  font-weight: 900;
+}
