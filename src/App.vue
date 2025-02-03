@@ -1,45 +1,68 @@
 <template>
-    <!-- <h1>{{ name }} {{ lastname }}</h1>-->
-    <h1>{{ fullname }}</h1>
-
-    <div>Iva: {{ computedTax }}</div>
-<!-- v-bind: -->
-    <!-- <div :class="bg" style="color:white"> -->
-    <div :class="background">
-        <b>{{ counter }}</b>
-    </div>
-
-    <!-- <div class="text-white" :class="{ bg:isActive }"> -->
-    <div :class="obj">
-        {{ counter }}
-    </div>
-<!-- v-on:click -->
-    <button @click="counter++">+</button>
-    <button @click="counter--">-</button>
-    <br>
-    <input type="text" v-model="name">
-
-    <br>
-    <br>
-    <!-- <p>{{ parrafo }}</p> -->
-    <input type="text" v-model="price">
+    <h1 v-if="show">Comprobacion condicional en vue</h1>
+    <h1 v-else>No es comprobacion condicional</h1>
     <br><br>
-    <button @click="change">Change</button>
+
+    <template v-if="!show">
+        <span>
+            test
+        </span>
+
+        <h3>subtitulo</h3>
+
+        <p>Este es un parrafo</p>
+    </template>
+
+    <br>
+
+    <p v-show="show">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Atque laboriosam molestias aspernatur doloremque ex natus nesciunt in? Amet libero vitae quo quam repellat illum deserunt dolor, architecto beatae repudiandae odio.
+    </p>
+
+    <br>
+
+    <button @click="change">Cambiar</button>
 
     <br><br>
-    <div style="color: red; font-weight: 700;">
-        <span v-if="counter < 5">
-            Menor a 5
-        </span>
 
-        <span v-else-if="counter > 5 && counter < 11">
-            Mayor a 5 pero menor a 11
-        </span>
+    <ul>
+        <li v-for="item in items">
+            {{ item.name }}
+        </li>
+    </ul>
 
-        <span v-else>
-            Es otro numero
-        </span>
-    </div>
+
+    <br><br>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Lastname</th>
+                <th>Age</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr v-for="({name,lastname},key) in items" :key="key">
+                <td>{{ key }}</td>
+                <td>{{ name }}</td>
+                <td>{{ lastname }}</td>
+                <!-- <td>{{ item.age }}</td> -->
+            </tr>
+        </tbody>
+    </table>
+
+    <br><br>
+
+    <ul>
+        <li v-for="(value, key) in myObject">
+            {{ key }}: {{ value }}
+        </li>
+    </ul>
+
+    <br><br>
+
+    <button @click="greet">Greet</button>
 </template>
 
 <script setup>
@@ -47,49 +70,50 @@
     import { computed } from 'vue';
     import { reactive } from 'vue';
 
-    const counter = ref(0);
-    const name = ref("Carlos")
-    const lastname = "Juarez"
-    const isActive = ref(true)
-
-    const background = ref('bg')
-
-    const obj = reactive({
-        bg: false,
-        'text-white': false
-    })
-
-    // const bg = ref('bg')
-
-    const price = ref(0)
-    const tax = 5
-
-    const show = () => {
-        console.log("estoy imprimiendo")
-    }
-
-    const fullname = computed(() => {
-        return name.value +' '+  lastname
-    })
-
-    const computedTax = computed(() => {
-        return price.value*(tax/100)
-    })
-
-    const bg = computed(() => {
-        if(counter.value < 10)
-            return 'bg'
-        else
-            return 'bg2'
-    })
+    const show = ref(false)
 
     const change = () => {
-        obj.bg = !obj.bg
-        // isActive.value = !isActive.value
-        background.value = 'bg2'
-        // console.log(isActive.value)
+        show.value = !show.value
+    }
+
+    const items = ref([
+                        { name: 'Foo', lastname: 'haskdjhf', age: 25 },
+                        { name: 'Bar', lastname: 'haskdjhf', age: 25 },
+                        { name: 'FooBar', lastname: 'haskdjhf', age: 25 },
+                        { name: 'BarFoo', lastname: 'haskdjhf', age: 25 },
+                        { name: 'Foo2', lastname: 'haskdjhf', age: 25 },
+                        { name: 'Bar2', lastname: 'haskdjhf', age: 25 },
+                        { name: 'Bar3', lastname: 'haskdjhf', age: 25 },
+                    ])
+
+
+    const itemsToUpperCase = computed(() => {
+        return items.value.filter((item) => {
+            return [item.name.toUpperCase(),item.lastname]
+        })
+
+    })
+
+    const myObject = reactive({
+        title: 'How to do lists in Vue',
+        author: 'Jane Doe',
+        publishedAt: '2016-04-10',
+        edition: 3
+    })
+
+    const name = ref('Vue.js')
+
+    function greet(event) {
+        alert(`Hello ${name.value}!`)
+        // `event` is the native DOM event
+        if (event) {
+            alert(event.target.tagName)
+        }
     }
 </script>
 
 <style scoped>
+.table tr, td {
+    border: 1px white solid;
+}
 </style>
