@@ -1,94 +1,49 @@
 <template>
     <!-- <h1>{{ name }} {{ lastname }}</h1>-->
-    <h1>{{ fullname }}</h1>
+    <h1 style="margin-bottom: 10px;">{{ title }}</h1>
 
-    <div>Iva: {{ computedTax }}</div>
-<!-- v-bind: -->
-    <!-- <div :class="bg" style="color:white"> -->
-    <div :class="background">
-        <b>{{ counter }}</b>
+    <div>
+        Name: {{ name }}
+        <br>
+        Text:
+        <br>
+        <p style="white-space: pre-line;">{{ text }}</p>
+        <br>
+        <textarea v-model="text"></textarea>
     </div>
 
-    <!-- <div class="text-white" :class="{ bg:isActive }"> -->
-    <div :class="obj">
-        {{ counter }}
-    </div>
-<!-- v-on:click -->
-    <button @click="counter++">+</button>
-    <button @click="counter--">-</button>
-    <br>
     <input type="text" v-model="name">
 
     <br>
-    <br>
-    <!-- <p>{{ parrafo }}</p> -->
-    <input type="text" v-model="price">
-    <br><br>
-    <button @click="change">Change</button>
+    Estado: <span>{{ state }}</span> <br>
+    <select v-model="state">
+        <option v-for="(estado, key) in estados"
+        :value="estado"
+        :key="key"
+        >
+            {{ estado }}
+        </option>
+    </select>
 
     <br><br>
-    <div style="color: red; font-weight: 700;">
-        <span v-if="counter < 5">
-            Menor a 5
-        </span>
 
-        <span v-else-if="counter > 5 && counter < 11">
-            Mayor a 5 pero menor a 11
-        </span>
-
-        <span v-else>
-            Es otro numero
-        </span>
-    </div>
+    number: {{ number }} <br>
+    <input type="text" v-model.number="number">
 </template>
 
 <script setup>
     import { ref } from 'vue'
-    import { computed } from 'vue';
-    import { reactive } from 'vue';
+    // import { computed } from 'vue';
+    // import { reactive } from 'vue';
 
-    const counter = ref(0);
-    const name = ref("Carlos")
-    const lastname = "Juarez"
-    const isActive = ref(true)
+    const title = ref('Input Bindings')
+    const name = ref('')
+    const text = ref('')
+    const state = ref('Inactivo')
+    const number = ref(0)
 
-    const background = ref('bg')
+    const estados = ref(['Activo','Inactivo','lo que sea'])
 
-    const obj = reactive({
-        bg: false,
-        'text-white': false
-    })
-
-    // const bg = ref('bg')
-
-    const price = ref(0)
-    const tax = 5
-
-    const show = () => {
-        console.log("estoy imprimiendo")
-    }
-
-    const fullname = computed(() => {
-        return name.value +' '+  lastname
-    })
-
-    const computedTax = computed(() => {
-        return price.value*(tax/100)
-    })
-
-    const bg = computed(() => {
-        if(counter.value < 10)
-            return 'bg'
-        else
-            return 'bg2'
-    })
-
-    const change = () => {
-        obj.bg = !obj.bg
-        // isActive.value = !isActive.value
-        background.value = 'bg2'
-        // console.log(isActive.value)
-    }
 </script>
 
 <style scoped>
