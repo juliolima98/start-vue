@@ -1,6 +1,7 @@
 <script setup>
     /** Imports **/
     import { ref } from 'vue';
+    import Button from './Button.vue';
 
     /** Properties **/
     const item = ref('')
@@ -34,6 +35,9 @@
             v-model="item"
             @keypress.enter.prevent="createTodo"
             >
+            <Button>
+                Submit +
+            </Button>
         </form>
     </div>
 </template>
